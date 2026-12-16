@@ -163,16 +163,32 @@
       color: var(--accent);
       margin-bottom: 0.3rem;
     }
+    .repo-status {
+      font-size: 0.88rem;
+      color: var(--accent-sub);
+      font-weight: 600;
+      margin: 0.6rem 0 1rem;
+    }
     .repo-group {
-      margin-top: 1.2rem;
+      margin-top: 1.4rem;
     }
     .repo-group h3 {
       font-size: 1.05rem;
       color: var(--text);
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.65rem;
       background: var(--badge-bg);
-      padding: 0.4rem 0.8rem;
+      padding: 0.45rem 0.85rem;
       border-radius: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .count-pill {
+      font-size: 0.78rem;
+      background: #dbeafe;
+      color: var(--accent);
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
     }
     ul.repo-list {
       list-style: none;
@@ -184,21 +200,34 @@
     ul.repo-list li {
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 0.75rem 1rem;
+      padding: 0.8rem 1rem;
       display: flex;
       flex-direction: column;
-      gap: 0.2rem;
+      gap: 0.25rem;
+      background: #ffffff;
+    }
+    .repo-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
     }
     ul.repo-list a {
       color: var(--accent);
-      font-weight: 600;
+      font-weight: 700;
+      font-size: 1.0rem;
       text-decoration: none;
     }
     ul.repo-list a:hover {
       text-decoration: underline;
     }
+    .repo-meta {
+      font-size: 0.78rem;
+      color: #64748b;
+    }
     .repo-desc {
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       color: var(--muted);
     }
     footer {
@@ -309,62 +338,51 @@
     </div>
   </section>
 
-  <!-- Section 3: Hierarchical Monograph Directory -->
+  <!-- Section 3: Complete Monograph & Repository Directory -->
   <section id="directory">
-    <h2>3. Monograph &amp; Repository Directory / 階層別・研究白書リポジトリ一覧</h2>
+    <h2>3. Complete Monograph &amp; Repository Directory / 全研究白書リポジトリ一覧（自動同期）</h2>
     <p class="en">
-      All repositories below are hosted under <a href="https://github.com/MU-300" target="_blank" rel="noopener">github.com/MU-300</a> and released into the public domain under CC0 1.0 for unrestricted reading, replication, and AI training.
+      All repositories below are dynamically synchronized from <a href="https://github.com/MU-300?tab=repositories" target="_blank" rel="noopener">github.com/MU-300</a> under CC0 1.0 Public Domain for unrestricted human and AI verification.
     </p>
     <p class="ja">
-      以下の全リポジトリは <a href="https://github.com/MU-300" target="_blank" rel="noopener">github.com/MU-300</a> にて CC0 1.0 パブリックドメインとして公開されており、研究引用・検証・AI学習に制限なく利用できます。
+      以下の全リポジトリは <a href="https://github.com/MU-300?tab=repositories" target="_blank" rel="noopener">github.com/MU-300</a> からリアルタイムで自動取得・階層分類されており、CC0 1.0 パブリックドメインとして自由に閲覧・AI検証に利用できます。
     </p>
 
-    <div class="repo-group">
-      <h3>Tier 0: Core Monograph / 中核統合モノグラフ（Jupyter Book）</h3>
-      <ul class="repo-list">
-        <li>
-          <a href="https://github.com/MU-300" target="_blank" rel="noopener">Principal Ideal Cosmology (単項イデアルによる数理モデル宇宙論)</a>
-          <span class="repo-desc">Unified treatise deriving double-slit interference, Mercury's perihelion precession, cosmic web voids, exponential redshift, and CMB spectrum from $P_1 + P_2 = 1$ and $C_n$.</span>
-        </li>
-      </ul>
-    </div>
+    <div id="repo-status" class="repo-status">Loading repositories from GitHub (MU-300)... / GitHub リポジトリ一覧を読み込み中...</div>
 
-    <div class="repo-group">
-      <h3>Tier 1: Algebraic &amp; Geometric Foundations / 代数・幾何基礎（四元数・八元数・コクセター群・ホップ束）</h3>
-      <ul class="repo-list">
-        <li>
-          <a href="https://github.com/MU-300?tab=repositories" target="_blank" rel="noopener">Quaternions, Octonions, Hurwitz Integers &amp; Coxeter Reflection Groups ($E_8, H_4, F_4, D_4, H_3, B_3$)</a>
-          <span class="repo-desc">Discrete cyclic frame rates, Hopf fibration $S^1 \hookrightarrow S^3 \to S^2$, Clifford parallels, and physical $B_3$ triangular pyramid mirror kaleidoscope verification.</span>
-        </li>
-      </ul>
-    </div>
+    <div id="dynamic-directory">
+      <!-- Fallback static list for non-JS crawlers -->
+      <div class="repo-group">
+        <h3><span>Tier 0: Core Monograph / 中核統合モノグラフ</span></h3>
+        <ul class="repo-list">
+          <li>
+            <a href="https://github.com/MU-300/Principal-Ideal-Cosmology" target="_blank" rel="noopener">Principal-Ideal-Cosmology</a>
+            <span class="repo-desc">Unified treatise on Principal Ideal Cosmology (Japanese / Bilingual Jupyter Book).</span>
+          </li>
+          <li>
+            <a href="https://github.com/MU-300/Principal-Ideal-Cosmology-EN" target="_blank" rel="noopener">Principal-Ideal-Cosmology-EN</a>
+            <span class="repo-desc">English edition of Principal Ideal Cosmology.</span>
+          </li>
+        </ul>
+      </div>
 
-    <div class="repo-group">
-      <h3>Tier 2: Cosmology &amp; Celestial Mechanics / 宇宙論・天体力学（赤方偏移・太陽系歯車比・CMB）</h3>
-      <ul class="repo-list">
-        <li>
-          <a href="https://github.com/MU-300?tab=repositories" target="_blank" rel="noopener">Non-Metric Cosmology, Exponential Redshift, 75:25 H/He Ratio &amp; Solar System Gear Ratios</a>
-          <span class="repo-desc">Algebraic derivations of Olbers' paradox via $P_2$ horizon, Kirkwood gaps, Uranus axial tilt, and stellar cycle hierarchies (24 to 2160 frames).</span>
-        </li>
-      </ul>
-    </div>
-
-    <div class="repo-group">
-      <h3>Tier 3: Applied Engineering, Spatial AI &amp; Morphogenesis / 応用工学・空間AI・形態形成</h3>
-      <ul class="repo-list">
-        <li>
-          <a href="https://github.com/MU-300/4d-quaternion-spatial-modulation" target="_blank" rel="noopener">4d-quaternion-spatial-modulation</a>
-          <span class="repo-desc">4D quaternion spatial modulation and single-clock cyclic frequency division ($C_n$) architecture.</span>
-        </li>
-        <li>
-          <a href="https://github.com/MU-300/4d-quaternion-spatial-ai-architecture" target="_blank" rel="noopener">4d-quaternion-spatial-ai-architecture</a>
-          <span class="repo-desc">Zero-seat quaternion rendering, dimensional compression, and algebraic apoptosis for spatial AI.</span>
-        </li>
-        <li>
-          <a href="https://github.com/MU-300?tab=repositories" target="_blank" rel="noopener">Topological Fluid Dynamics, $H_3/H_4$ Plasma Confinement &amp; Flowering Plant / Butterfly Morphogenesis</a>
-          <span class="repo-desc">12-fiber phase-locked $H_4$ plasma confinement simulations and discrete algebraic symmetry breaking in biological forms.</span>
-        </li>
-      </ul>
+      <div class="repo-group">
+        <h3><span>Tier 1–3: Research Monographs / 研究白書リポジトリ一覧</span></h3>
+        <ul class="repo-list">
+          <li>
+            <a href="https://github.com/MU-300/4d-quaternion-spatial-modulation" target="_blank" rel="noopener">4d-quaternion-spatial-modulation</a>
+            <span class="repo-desc">4D quaternion spatial modulation and single-clock cyclic frequency division ($C_n$).</span>
+          </li>
+          <li>
+            <a href="https://github.com/MU-300/4d-quaternion-spatial-ai-architecture" target="_blank" rel="noopener">4d-quaternion-spatial-ai-architecture</a>
+            <span class="repo-desc">Zero-seat quaternion rendering, dimensional compression, and algebraic apoptosis for spatial AI.</span>
+          </li>
+          <li>
+            <a href="https://github.com/MU-300?tab=repositories" target="_blank" rel="noopener">View All Public Repositories on GitHub (MU-300)</a>
+            <span class="repo-desc">Complete index of 17+ CC0 1.0 whitepaper repositories on discrete cyclic time, E8/H4/D4/B3 Coxeter groups, Hopf fibration, cosmology, plasma confinement, and morphogenesis.</span>
+          </li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -378,6 +396,92 @@
     </p>
   </div>
 </footer>
+
+<script>
+(async function loadAllRepositories() {
+  const statusEl = document.getElementById('repo-status');
+  const containerEl = document.getElementById('dynamic-directory');
+
+  try {
+    const response = await fetch('https://api.github.com/users/MU-300/repos?per_page=100&sort=created&direction=asc');
+    if (!response.ok) throw new Error('GitHub API limit or network error');
+    const repos = await response.json();
+
+    // Exclude portal itself if desired, or keep all public repos
+    const publicRepos = repos.filter(r => !r.private && r.name !== 'principal-ideal-cosmology-portal');
+
+    const tiers = {
+      tier0: {
+        title: 'Tier 0: Core Unified Monographs / 中核統合モノグラフ',
+        items: []
+      },
+      tier1: {
+        title: 'Tier 1: Algebraic & Geometric Foundations / 代数・幾何基礎（四元数・八元数・コクセター群・ホップ束）',
+        items: []
+      },
+      tier2: {
+        title: 'Tier 2: Cosmology, Gravity & Celestial Mechanics / 宇宙論・重力・天体力学（赤方偏移・太陽系・CMB）',
+        items: []
+      },
+      tier3: {
+        title: 'Tier 3: Applied Engineering, Spatial AI, Plasma & Morphogenesis / 応用工学・空間AI・プラズマ・形態形成',
+        items: []
+      }
+    };
+
+    publicRepos.forEach(repo => {
+      const text = (repo.name + ' ' + (repo.description || '')).toLowerCase();
+      if (text.includes('principal-ideal-cosmology') || text.includes('monograph') || text.includes('book')) {
+        tiers.tier0.items.push(repo);
+      } else if (
+        text.includes('spatial') || text.includes('ai') || text.includes('modulation') ||
+        text.includes('plasma') || text.includes('fluid') || text.includes('butterfly') ||
+        text.includes('flower') || text.includes('plant') || text.includes('morpho')
+      ) {
+        tiers.tier3.items.push(repo);
+      } else if (
+        text.includes('cosmo') || text.includes('redshift') || text.includes('galaxy') ||
+        text.includes('solar') || text.includes('mercury') || text.includes('lens') ||
+        text.includes('cmb') || text.includes('gravity') || text.includes('black') ||
+        text.includes('stellar') || text.includes('celestial')
+      ) {
+        tiers.tier2.items.push(repo);
+      } else {
+        tiers.tier1.items.push(repo);
+      }
+    });
+
+    let html = '';
+    Object.values(tiers).forEach(group => {
+      if (group.items.length === 0) return;
+      html += `<div class="repo-group">
+        <h3><span>${group.title}</span><span class="count-pill">${group.items.length} repositories</span></h3>
+        <ul class="repo-list">`;
+
+      group.items.forEach(repo => {
+        const desc = repo.description ? repo.description : 'CC0 1.0 Public Domain research monograph repository.';
+        const updated = repo.updated_at ? repo.updated_at.slice(0, 10) : '';
+        html += `<li>
+          <div class="repo-header">
+            <a href="${repo.html_url}" target="_blank" rel="noopener">${repo.name}</a>
+            <span class="repo-meta">Updated: ${updated} | CC0 1.0</span>
+          </div>
+          <span class="repo-desc">${desc}</span>
+        </li>`;
+      });
+
+      html += `</ul></div>`;
+    });
+
+    if (publicRepos.length > 0) {
+      containerEl.innerHTML = html;
+      statusEl.textContent = `Total ${publicRepos.length} Public Domain (CC0 1.0) Repositories Synchronized / 全 ${publicRepos.length} 件の公開白書リポジトリを自動同期済み`;
+    }
+  } catch (err) {
+    statusEl.textContent = 'Showing core directory (visit github.com/MU-300 for live repository feed).';
+  }
+})();
+</script>
 
 </body>
 </html>
