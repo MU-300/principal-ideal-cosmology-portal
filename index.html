@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Principal Ideal Cosmology | 単項イデアルによる数理モデル宇宙論 — MU-300</title>
+  <meta name="description" content="A metric-free mathematical cosmology and discrete algebraic framework anchored in Conway & Smith's Quaternions/Octonions and Coxeter Reflection Groups. CC0 1.0 Public Domain." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+
+  <!-- Structured Data for Search Engines & AI Crawlers -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CreativeWorkSeries",
+    "name": "Principal Ideal Cosmology & Discrete Algebraic Monographs",
+    "alternateName": "単項イデアルによる数理モデル宇宙論・研究白書統合ポータル",
+    "author": {
+      "@type": "Person",
+      "name": "Moriaki Mizuno",
+      "alternateName": "水野 守明",
+      "identifier": "MU-300",
+      "url": "https://github.com/MU-300"
+    },
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "inLanguage": ["en", "ja"],
+    "about": [
+      "Quaternions and Octonions",
+      "Coxeter Reflection Groups",
+      "Principal Ideal Cosmology",
+      "Orthogonal Projection",
+      "Discrete Cyclic Frame Rate",
+      "Hopf Fibration"
+    ]
+  }
+  </script>
+
+  <!-- MathJax for LaTeX Rendering -->
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #1e3a8a;
+      --accent-sub: #0f766e;
+      --border: #e2e8f0;
+      --badge-bg: #eff6ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 3.5rem 1.5rem 3rem;
+      border-bottom: 4px solid #38bdf8;
+    }
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .badge {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      letter-spacing: 0.03em;
+    }
+    h1 {
+      margin: 0.2rem 0 0.4rem;
+      font-size: 1.95rem;
+      line-height: 1.3;
+    }
+    .subtitle {
+      font-size: 1.15rem;
+      color: #cbd5e1;
+      margin: 0 0 1.2rem;
+    }
+    .header-meta {
+      font-size: 0.92rem;
+      color: #e2e8f0;
+    }
+    .header-meta a {
+      color: #7dd3fc;
+      text-decoration: none;
+    }
+    main {
+      padding: 2.2rem 1.5rem 4rem;
+    }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.8rem;
+      margin-bottom: 1.8rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      margin-top: 0;
+      font-size: 1.3rem;
+      color: var(--accent);
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.5rem;
+    }
+    .en {
+      color: #1e293b;
+      font-size: 0.96rem;
+    }
+    .ja {
+      color: var(--muted);
+      font-size: 0.93rem;
+      margin-top: 0.35rem;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.2rem;
+      margin-top: 1rem;
+    }
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.2rem;
+      background: #fcfdff;
+    }
+    .card h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.05rem;
+      color: var(--accent-sub);
+    }
+    .axiom-list {
+      display: grid;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .axiom-item {
+      border-left: 4px solid var(--accent);
+      padding: 0.85rem 1.1rem;
+      background: #f8fafc;
+      border-radius: 0 6px 6px 0;
+    }
+    .axiom-title {
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.3rem;
+    }
+    .repo-group {
+      margin-top: 1.2rem;
+    }
+    .repo-group h3 {
+      font-size: 1.05rem;
+      color: var(--text);
+      margin-bottom: 0.6rem;
+      background: var(--badge-bg);
+      padding: 0.4rem 0.8rem;
+      border-radius: 6px;
+    }
+    ul.repo-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 0.65rem;
+    }
+    ul.repo-list li {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.75rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+    ul.repo-list a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    ul.repo-list a:hover {
+      text-decoration: underline;
+    }
+    .repo-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: 0.86rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+    footer a {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="badge-row">
+      <span class="badge">CC0 1.0 Universal (Public Domain)</span>
+      <span class="badge">Metric-Free Algebraic Framework</span>
+      <span class="badge">Conway–Smith &amp; Coxeter Anchored</span>
+    </div>
+    <h1>Principal Ideal Cosmology &amp; Discrete Algebraic Monographs</h1>
+    <p class="subtitle">単項イデアルによる数理モデル宇宙論 — 研究白書・統合ポータル</p>
+    <div class="header-meta">
+      Author: <strong>Moriaki Mizuno (水野 守明 / MU-300)</strong> &nbsp;|&nbsp;
+      GitHub Organization / Account: <a href="https://github.com/MU-300" target="_blank" rel="noopener">github.com/MU-300</a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- Section 1: Abstract & Mathematical Anchors -->
+  <section id="anchors">
+    <h2>1. Mathematical Foundations &amp; Canonical Anchors / 数学的骨格と2大典拠との整合</h2>
+    <p class="en">
+      This research portal integrates a series of CC0 1.0 public-domain monographs that reconstruct cosmology, wave-particle duality, celestial mechanics, spatial modulation, and biological morphogenesis from pure discrete algebra without assuming any continuous background metric. Its mathematical foundation is strictly anchored in two established pillars of modern algebra and geometry:
+    </p>
+    <p class="ja">
+      本ポータルは、連続的な背景計量を一切仮定せず、純粋な離散代数のみから宇宙論・量子現象・天体力学・空間変調・生物形態形成を演繹する CC0 1.0 パブリックドメイン研究白書群の統合拠点です。本体系の数学的骨格は、現代代数学・幾何学における以下の2大典拠に厳密に立脚しています。
+    </p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Anchor I: Quaternions &amp; Octonions<br><small>四元数と八元数の整数論・回転構造</small></h3>
+        <p class="en">
+          Grounded in John H. Conway &amp; Derek A. Smith, <em>On Quaternions and Octonions: Their Geometry, Arithmetic, and Symmetry</em>. Incorporates Hurwitz integer units ($2T$ / 24-cell), distinction between one-sided isoclinic rotations ($q_L x, x q_R^{-1}$) and conjugation ($q x q^{-1}$), non-associative prime factorization paths, and $G_2$ octonion coordinate triples.
+        </p>
+        <p class="ja">
+          J. H. コンウェイ＆D. A. スミス『<em>On Quaternions and Octonions</em>』に準拠。フルヴィッツ整数環の24単元（正24胞体・二項四面体群 $2T$）、片側等傾回転と共役回転の厳密な区別、非結合代数における経路依存の一意分解、および八元数の座標三つ組と $G_2$ 自己同型構造を基礎とします。
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Anchor II: Coxeter Reflection Groups<br><small>鏡映の数学・高次元ルート系と直交射影</small></h3>
+        <p class="en">
+          Grounded in H. S. M. Coxeter, <em>Regular Polytopes</em> and reflection group theory ($E_8, H_4, F_4, D_4, H_3, B_3$). Utilizes spherical triangle mirror tilings, Hopf fibrations ($S^1 \hookrightarrow S^3 \to S^2$), and orthogonal projections from high-dimensional root lattices onto observable subspaces.
+        </p>
+        <p class="ja">
+          H. S. M. コクセター『<em>Regular Polytopes</em>』および鏡映群論（$E_8, H_4, F_4, D_4, H_3, B_3$）に準拠。球面三角形による鏡映タイリング、ホップ束（$S^1 \hookrightarrow S^3 \to S^2$）、および高次元ルート格子から観測部分空間への直交射影を幾何学的骨格とします。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Three Core Axioms -->
+  <section id="axioms">
+    <h2>2. Core Axiomatic Principles / 本体系を貫く3つの独自公理</h2>
+    <p class="en">
+      To prevent conflation with standard metric-based physics, all monographs in this repository adopt the following three explicit axiomatic choices:
+    </p>
+    <p class="ja">
+      標準的な計量物理学との混同を避けるため、本白書群では以下の3つの公理的選択を明示的な前提として採用しています。
+    </p>
+
+    <div class="axiom-list">
+      <div class="axiom-item">
+        <div class="axiom-title">Axiom 1: Exclusion of Human Metrics &amp; Orthogonal Projection ($P_1 + P_2 = 1,\ P_1 P_2 = 0$) / 計量の完全排除と直交射影の第一原理化</div>
+        <div class="en">
+          Continuous Riemannian metrics and human-defined measurement units are excluded from first principles. Physical reality is generated solely by principal ideals and idempotent orthogonal projection decompositions $P_1 + P_2 = 1,\ P_1 P_2 = 0$ separating the structural skeleton ($P_1$) from the discrete residual spectrum ($P_2$).
+        </div>
+        <div class="ja">
+          リーマン計量や人間が定義した連続的・人為的単位系を第一原理から一切排除し、単項イデアルと冪等な直交射影分解 $P_1 + P_2 = 1,\ P_1 P_2 = 0$（主骨格 $P_1$ と離散剰余スペクトル $P_2$ の分離）のみを実在の生成原理とします。
+        </div>
+      </div>
+
+      <div class="axiom-item">
+        <div class="axiom-title">Axiom 2: Discrete Cyclic Frame Rate ($C_n$) Instead of Continuous Time ($t$) / 連続時間 $t$ に代わる離散巡回フレームレート $C_n$</div>
+        <div class="en">
+          Evolution is not parameterized by continuous time $t$, but by discrete cyclic group transitions $C_n$ (single-clock frequency division). Observable dynamics arise as discrete phase-sampling frame rates across nested cyclic hierarchies (e.g., 24-step to 720-frame and 2160-step cycles).
+        </div>
+        <div class="ja">
+          変化を連続時間 $t$ ではなく、単一クロック分周に基づく離散巡回群 $C_n$ のフレームレート遷移（位相サンプリング更新）として定式化し、24段階〜720フレーム・2160段階の階層サイクルから観測ダイナミクスを導出します。
+        </div>
+      </div>
+
+      <div class="axiom-item">
+        <div class="axiom-title">Axiom 3: Algebraic Rounding &amp; Apoptosis (Spontaneous Elimination of Degrees of Freedom) / 代数的丸め込みとアポトーシス（不要自由度の自発的消去）</div>
+        <div class="en">
+          Projection from 8D octonion / $E_8$ structures into lower-dimensional observable states enforces algebraic rounding and spontaneous elimination of redundant degrees of freedom ("apoptosis"). This single mechanism governs cosmic redshift ($1 + z = \exp(\alpha_H N)$), solar system gear ratios, plasma confinement, and biological morphogenesis (limited to flowering plants and butterflies).
+        </div>
+        <div class="ja">
+          8元数・$E_8$ 等の高次元代数構造から低次元観測空間への射影に伴う「代数的丸め込み」と冗長な自由度の自発的消去（アポトーシス）が、宇宙赤方偏移（$1 + z = \exp(\alpha_H N)$）、太陽系歯車比、プラズマ閉じ込め、および生物形態形成（花植物・蝶）を単一の論理で貫きます。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Hierarchical Monograph Directory -->
+  <section id="directory">
+    <h2>3. Monograph &amp; Repository Directory / 階層別・研究白書リポジトリ一覧</h2>
+    <p class="en">
+      All repositories below are hosted under <a href="https://github.com/MU-300" target="_blank" rel="noopener">github.com/MU-300</a> and released into the public domain under CC0 1.0 for unrestricted reading, replication, and AI training.
+    </p>
+    <p class="ja">
+      以下の全リポジトリは <a href="https://github.com/MU-300" target="_blank" rel="noopener">github.com/MU-300</a> にて CC0 1.0 パブリックドメインとして公開されており、研究引用・検証・AI学習に制限なく利用できます。
+    </p>
+
+    <div class="repo-group">
+      <h3>Tier 0: Core Monograph / 中核統合モノグラフ（Jupyter Book）</h3>
+      <ul class="repo-list">
+        <li>
+          <a href="https://github.com/MU-300" target="_blank" rel="noopener">Principal Ideal Cosmology (単項イデアルによる数理モデル宇宙論)</a>
+          <span class="repo-desc">Unified treatise deriving double-slit interference, Mercury's perihelion precession, cosmic web voids, exponential redshift, and CMB spectrum from $P_1 + P_2 = 1$ and $C_n$.</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="repo-group">
+      <h3>Tier 1: Algebraic &amp; Geometric Foundations / 代数・幾何基礎（四元数・八元数・コクセター群・ホップ束）</h3>
+      <ul class="repo-list">
+        <li>
+          <a href="https://github.com/MU-300?tab=repositories" target="_blank" rel="noopener">Quaternions, Octonions, Hurwitz Integers &amp; Coxeter Reflection Groups ($E_8, H_4, F_4, D_4, H_3, B_3$)</a>
+          <span class="repo-desc">Discrete cyclic frame rates, Hopf fibration $S^1 \hookrightarrow S^3 \to S^2$, Clifford parallels, and physical $B_3$ triangular pyramid mirror kaleidoscope verification.</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="repo-group">
+      <h3>Tier 2: Cosmology &amp; Celestial Mechanics / 宇宙論・天体力学（赤方偏移・太陽系歯車比・CMB）</h3>
+      <ul class="repo-list">
+        <li>
+          <a href="https://github.com/MU-300?tab=repositories" target="_blank" rel="noopener">Non-Metric Cosmology, Exponential Redshift, 75:25 H/He Ratio &amp; Solar System Gear Ratios</a>
+          <span class="repo-desc">Algebraic derivations of Olbers' paradox via $P_2$ horizon, Kirkwood gaps, Uranus axial tilt, and stellar cycle hierarchies (24 to 2160 frames).</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="repo-group">
+      <h3>Tier 3: Applied Engineering, Spatial AI &amp; Morphogenesis / 応用工学・空間AI・形態形成</h3>
+      <ul class="repo-list">
+        <li>
+          <a href="https://github.com/MU-300/4d-quaternion-spatial-modulation" target="_blank" rel="noopener">4d-quaternion-spatial-modulation</a>
+          <span class="repo-desc">4D quaternion spatial modulation and single-clock cyclic frequency division ($C_n$) architecture.</span>
+        </li>
+        <li>
+          <a href="https://github.com/MU-300/4d-quaternion-spatial-ai-architecture" target="_blank" rel="noopener">4d-quaternion-spatial-ai-architecture</a>
+          <span class="repo-desc">Zero-seat quaternion rendering, dimensional compression, and algebraic apoptosis for spatial AI.</span>
+        </li>
+        <li>
+          <a href="https://github.com/MU-300?tab=repositories" target="_blank" rel="noopener">Topological Fluid Dynamics, $H_3/H_4$ Plasma Confinement &amp; Flowering Plant / Butterfly Morphogenesis</a>
+          <span class="repo-desc">12-fiber phase-locked $H_4$ plasma confinement simulations and discrete algebraic symmetry breaking in biological forms.</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p>
+      Dedicated to the Public Domain under <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0 Universal</a> by Moriaki Mizuno (MU-300).<br>
+      No rights reserved. Open for global human and AI scientific inquiry.
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
